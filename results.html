@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dance Results - Disco Dosa</title>
+  
+  <!-- External Libraries -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/results-styles.css">
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'poppins': ['Poppins', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+            'wiggle': 'wiggle 1s ease-in-out infinite',
+            'bounce-in': 'bounce-in 0.6s ease-out',
+            'slide-up': 'slide-up 0.5s ease-out',
+            'fade-in': 'fade-in 0.8s ease-out',
+            'party-lights': 'party-lights 2s ease-in-out infinite',
+            'disco-spin': 'disco-spin 4s linear infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-poppins min-h-screen overflow-x-hidden">
+  <!-- Animated Dance Floor Background -->
+  <div class="dance-floor-bg">
+    <div class="disco-lights"></div>
+    <div class="party-particles" id="partyParticles"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4">
+    <!-- Header Section -->
+    <header class="text-center mb-8 animate-fade-in">
+      <div class="flex items-center justify-center mb-4">
+        <i class="fas fa-trophy text-5xl text-yellow-500 mr-3 animate-float"></i>
+        <h1 class="text-4xl md:text-6xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent">
+          Dance Results
+        </h1>
+        <i class="fas fa-music text-5xl text-pink-500 ml-3 animate-wiggle"></i>
+      </div>
+      <p class="text-lg md:text-xl text-white font-medium drop-shadow-lg">
+        Your Rice Weevil Dance Party Analysis
+      </p>
+    </header>
+
+    <!-- Results Card -->
+    <div class="results-glass-card w-full max-w-4xl mx-auto animate-slide-up">
+      <!-- Main Stats Section -->
+      <div class="main-stats-section">
+        <div class="stat-mega-card primary">
+          <div class="stat-mega-icon">
+            <i class="fas fa-bug animate-wiggle"></i>
+          </div>
+          <div class="stat-mega-content">
+            <div class="stat-mega-number" id="weevilCount">0</div>
+            <div class="stat-mega-label">Dancing Weevils Detected</div>
+          </div>
+        </div>
+        
+        <div class="secondary-stats">
+          <div class="stat-card secondary">
+            <div class="stat-icon">
+              <i class="fas fa-music"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-text" id="danceStyle">-</div>
+              <div class="stat-label">Dance Style</div>
+            </div>
+          </div>
+          
+          <div class="stat-card accent">
+            <div class="stat-icon">
+              <i class="fas fa-fire"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-text" id="partyLevel">-</div>
+              <div class="stat-label">Party Level</div>
+            </div>
+          </div>
+
+          <div class="stat-card success">
+            <div class="stat-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-text" id="riceType">-</div>
+              <div class="stat-label">Rice Type</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Dance Floor -->
+      <div class="live-dance-floor">
+        <h3 class="dance-floor-title">
+          <i class="fas fa-record-vinyl animate-disco-spin mr-3"></i>
+          Live Dance Floor
+          <i class="fas fa-record-vinyl animate-disco-spin ml-3"></i>
+        </h3>
+        <div class="weevil-dance-arena" id="weevilDanceArena"></div>
+        <div class="dance-floor-effects" id="danceFloorEffects"></div>
+      </div>
+
+      <!-- Advice Section -->
+      <div class="expert-advice-section">
+        <div class="advice-header">
+          <div class="advisor-avatar">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h4 class="advisor-title">Disco Dosa's Expert Analysis</h4>
+        </div>
+        <div class="advice-content">
+          <p class="advice-text" id="adviceText">Analyzing your rice's dance potential...</p>
+        </div>
+      </div>
+
+      <!-- Enhanced Audio Section -->
+      <div class="audio-section">
+        <div class="audio-visualizer" id="audioVisualizer">
+          <div class="audio-bar"></div>
+          <div class="audio-bar"></div>
+          <div class="audio-bar"></div>
+          <div class="audio-bar"></div>
+          <div class="audio-bar"></div>
+        </div>
+        <div class="audio-controls">
+          <button class="audio-play-button" id="audioPlayButton">
+            <i class="fas fa-play"></i>
+          </button>
+          <div class="audio-info">
+            <span class="audio-title">Weevil Dance Mix</span>
+            <span class="audio-subtitle">Composed by Kerala AI</span>
+          </div>
+          <div class="volume-control">
+            <i class="fas fa-volume-up"></i>
+          </div>
+        </div>
+       
+        <audio id="danceTrack" loop>
+          <source src="WhatsApp Audio 2025-08-09 at 15.25.10_041c0815 (online-audio-converter.com).mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons-section">
+        <button class="action-btn primary" id="shareResultsBtn">
+          <i class="fas fa-share-alt mr-2"></i>
+          Share These Epic Results
+        </button>
+        <button class="action-btn secondary" id="analyzeAnotherBtn">
+          <i class="fas fa-redo mr-2"></i>
+          Analyze Another Rice
+        </button>
+        <button class="action-btn accent" id="downloadReportBtn">
+          <i class="fas fa-download mr-2"></i>
+          Download Report
+        </button>
+      </div>
+    </div>
+
+    <!-- Back to Home -->
+    <div class="back-to-home">
+      <a href="index.html" class="home-link">
+        <i class="fas fa-home mr-2"></i>
+        Back to Disco Dosa Home
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Results Script -->
+  <script src="assets/results-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rice Weevil Dance Party Predictor - Disco Dosa</title>
+  
+  <!-- External Libraries -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/styles.css">
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'poppins': ['Poppins', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+            'wiggle': 'wiggle 1s ease-in-out infinite',
+            'bounce-in': 'bounce-in 0.6s ease-out',
+            'slide-up': 'slide-up 0.5s ease-out',
+            'fade-in': 'fade-in 0.8s ease-out',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-poppins min-h-screen overflow-x-hidden">
+  <!-- Animated Background -->
+  <div class="background-container">
+    <div class="animated-bg"></div>
+    <div class="particles-container" id="particles"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4">
+    <!-- Header Section -->
+    <header class="text-center mb-8 animate-fade-in">
+      <div class="flex items-center justify-center mb-4">
+        <i class="fas fa-seedling text-5xl text-emerald-500 mr-3 animate-float"></i>
+        <h1 class="text-4xl md:text-6xl font-bold bg-gradient-to-r from-emerald-600 via-green-500 to-yellow-500 bg-clip-text text-transparent">
+          Disco Dosa
+        </h1>
+        <i class="fas fa-music text-5xl text-yellow-500 ml-3 animate-wiggle"></i>
+      </div>
+      <p class="text-lg md:text-xl text-gray-700 font-medium">
+        Advanced Rice Weevil Dance Party Analytics
+      </p>
+      <div class="flex items-center justify-center mt-2 text-sm text-gray-600">
+        <i class="fas fa-robot mr-2"></i>
+        <span>Powered by Kerala AI Technology</span>
+      </div>
+    </header>
+
+    <!-- Main Card -->
+    <div class="glass-card w-full max-w-2xl mx-auto animate-slide-up">
+      <div class="card-header">
+        <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+          <i class="fas fa-microscope mr-3 text-emerald-600"></i>
+          Rice Analysis Portal
+        </h2>
+        <p class="text-gray-600 mt-2">Upload your rice image for professional weevil dance assessment</p>
+      </div>
+
+      <!-- Enhanced File Upload Area -->
+      <div class="upload-section">
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-content">
+            <div class="upload-icon">
+              <i class="fas fa-cloud-upload-alt text-6xl text-emerald-500 mb-4"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-700 mb-2">Drop your rice image here</h3>
+            <p class="text-gray-500 mb-4">or click to browse</p>
+            <button class="upload-button" type="button">
+              <i class="fas fa-plus mr-2"></i>
+              Choose File
+            </button>
+            <input type="file" id="riceImage" accept="image/*" class="hidden">
+          </div>
+          <div class="upload-overlay" id="uploadOverlay">
+            <i class="fas fa-download text-4xl text-white mb-2"></i>
+            <span class="text-white font-semibold">Drop to analyze!</span>
+          </div>
+        </div>
+        
+        <!-- File Preview -->
+        <div class="file-preview hidden" id="filePreview">
+          <div class="preview-content">
+            <img id="previewImage" src="" alt="Rice preview" class="preview-img">
+            <div class="preview-info">
+              <p class="font-semibold text-gray-700" id="fileName"></p>
+              <p class="text-sm text-gray-500" id="fileSize"></p>
+              <button class="remove-file" id="removeFile">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rice Type Selector -->
+      <div class="rice-selector">
+        <h3 class="text-lg font-semibold text-gray-700 mb-3 flex items-center">
+          <i class="fas fa-grain mr-2 text-amber-600"></i>
+          Select Rice Type (Optional)
+        </h3>
+        <div class="rice-options">
+          <div class="rice-option active" data-type="matta">
+            <i class="fas fa-circle text-red-400"></i>
+            <span>Matta Rice</span>
+          </div>
+          <div class="rice-option" data-type="basmati">
+            <i class="fas fa-circle text-yellow-400"></i>
+            <span>Basmati</span>
+          </div>
+          <div class="rice-option" data-type="jasmine">
+            <i class="fas fa-circle text-green-400"></i>
+            <span>Jasmine</span>
+          </div>
+          <div class="rice-option" data-type="wild">
+            <i class="fas fa-circle text-purple-400"></i>
+            <span>Wild Rice</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Predict Button -->
+      <button id="predictButton" class="predict-button">
+        <span class="button-content">
+          <i class="fas fa-magic mr-2"></i>
+          <span class="button-text">Analyze Weevil Dance Potential</span>
+        </span>
+        <div class="button-loader hidden">
+          <div class="loader-spinner"></div>
+          <span>Analyzing...</span>
+        </div>
+      </button>
+
+      <!-- Loading Section -->
+      <div id="loadingSection" class="loading-section hidden">
+        <div class="loading-content">
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-percentage" id="progressPercentage">0%</div>
+          </div>
+          
+          <div class="loading-animation">
+            <div class="dancing-weevil">🪲</div>
+            <div class="sound-waves">
+              <div class="wave"></div>
+              <div class="wave"></div>
+              <div class="wave"></div>
+            </div>
+          </div>
+          
+          <h3 class="loading-title" id="loadingTitle">Initializing Analysis...</h3>
+          <p class="loading-message" id="loadingMessage">Preparing rice scanning algorithms...</p>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div id="resultsSection" class="results-section hidden">
+        <div class="results-header">
+          <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+            <i class="fas fa-chart-line mr-3 text-emerald-600"></i>
+            Analysis Complete
+          </h3>
+        </div>
+
+        <!-- Weevil Count Display -->
+        <div class="weevil-stats">
+          <div class="stat-card primary">
+            <div class="stat-icon">
+              <i class="fas fa-bug"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number" id="weevilCount">0</div>
+              <div class="stat-label">Dancing Weevils</div>
+            </div>
+          </div>
+          
+          <div class="stat-card secondary">
+            <div class="stat-icon">
+              <i class="fas fa-music"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-text" id="danceStyle">-</div>
+              <div class="stat-label">Dance Style</div>
+            </div>
+          </div>
+          
+          <div class="stat-card accent">
+            <div class="stat-icon">
+              <i class="fas fa-fire"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-text" id="partyLevel">-</div>
+              <div class="stat-label">Party Level</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weevil Dance Floor -->
+        <div class="dance-floor">
+          <h4 class="dance-floor-title">Live Dance Floor</h4>
+          <div class="weevil-container" id="weevilContainer"></div>
+        </div>
+
+        <!-- Advice Section -->
+        <div class="advice-section">
+          <div class="advice-icon">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <div class="advice-content">
+            <h4 class="advice-title">Disco Dosa's Recommendation</h4>
+            <p class="advice-text" id="adviceText"></p>
+          </div>
+        </div>
+
+        <!-- Audio Player -->
+        <div class="audio-player">
+          <button class="play-button" id="playButton">
+            <i class="fas fa-play"></i>
+          </button>
+          <div class="audio-info">
+            <span class="audio-title">Weevil Dance Mix</span>
+            <span class="audio-artist">by Disco Dosa</span>
+          </div>
+          <audio id="danceTrack" loop>
+            <source src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funky%20Chunk.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="action-button secondary" id="shareButton">
+            <i class="fas fa-share-alt mr-2"></i>
+            Share Results
+          </button>
+          <button class="action-button primary" id="analyzeAgainButton">
+            <i class="fas fa-redo mr-2"></i>
+            Analyze Another
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-8 text-gray-600">
+      <p class="text-sm">
+        © 2025 Disco Dosa Technologies | 
+        <i class="fas fa-map-marker-alt mr-1"></i>
+        Made with ❤️ in Kerala
+      </p>
+    </footer>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Custom Script -->
+  <script src="assets/script.js"></script>
+</body>
+</html>
